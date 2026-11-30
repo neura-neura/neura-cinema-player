@@ -1,0 +1,6 @@
+PASS one player and EventSystem
+PASS no external prefab scene references or missing scripts
+PASS no user world blueprint or private subtitle URL
+PASS JP/SC/TC sample glyph coverage
+PASS move/scale keeps video and subtitle references inside root
+PASS descriptor remains outside reusable prefab

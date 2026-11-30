@@ -1,0 +1,100 @@
+PASS SubtitleURL: SDK physics ray recognizes UI shape
+PASS SubtitleURL: graphic ray hits panel
+PASS SubtitleURL: front graphic belongs to requested control
+PASS SubtitleURL: actual SDK input filter accepts click
+PASS URL field receives keyboard focus through pointer click
+PASS Load subtitles: SDK physics ray recognizes UI shape
+PASS Load subtitles: graphic ray hits panel
+PASS Load subtitles: front graphic belongs to requested control
+PASS Load subtitles: actual SDK input filter accepts click
+PASS Load subtitles click reaches Udon and downloads current real subtitle JSON (1 cues)
+PASS Synthetic MP4 plays in imported prefab with ClientSim
+PASS Current video and real subtitle text agree at first cue
+PASS Paused video holds subtitle clock
+PASS Later +0.25 s: SDK physics ray recognizes UI shape
+PASS Later +0.25 s: graphic ray hits panel
+PASS Later +0.25 s: front graphic belongs to requested control
+PASS Later +0.25 s: actual SDK input filter accepts click
+PASS Later button changes shared offset +0.25
+PASS Earlier -0.25 s: SDK physics ray recognizes UI shape
+PASS Earlier -0.25 s: graphic ray hits panel
+PASS Earlier -0.25 s: front graphic belongs to requested control
+PASS Earlier -0.25 s: actual SDK input filter accepts click
+PASS Earlier button returns shared offset to zero
+PASS Later +0.25 s: SDK physics ray recognizes UI shape
+PASS Later +0.25 s: graphic ray hits panel
+PASS Later +0.25 s: front graphic belongs to requested control
+PASS Later +0.25 s: actual SDK input filter accepts click
+PASS Reset offset: SDK physics ray recognizes UI shape
+PASS Reset offset: graphic ray hits panel
+PASS Reset offset: front graphic belongs to requested control
+PASS Reset offset: actual SDK input filter accepts click
+PASS Reset button clears offset
+PASS Toggle subtitles: SDK physics ray recognizes UI shape
+PASS Toggle subtitles: graphic ray hits panel
+PASS Toggle subtitles: front graphic belongs to requested control
+PASS Toggle subtitles: actual SDK input filter accepts click
+PASS Track toggle clears caption
+PASS Toggle subtitles: SDK physics ray recognizes UI shape
+PASS Toggle subtitles: graphic ray hits panel
+PASS Toggle subtitles: front graphic belongs to requested control
+PASS Toggle subtitles: actual SDK input filter accepts click
+PASS Track toggle restores current real caption
+PASS Hide for me: SDK physics ray recognizes UI shape
+PASS Hide for me: graphic ray hits panel
+PASS Hide for me: front graphic belongs to requested control
+PASS Hide for me: actual SDK input filter accepts click
+PASS Local hide button clears caption
+PASS Hide for me: SDK physics ray recognizes UI shape
+PASS Hide for me: graphic ray hits panel
+PASS Hide for me: front graphic belongs to requested control
+PASS Hide for me: actual SDK input filter accepts click
+PASS Retry: SDK physics ray recognizes UI shape
+PASS Retry: graphic ray hits panel
+PASS Retry: front graphic belongs to requested control
+PASS Retry: actual SDK input filter accepts click
+PASS Retry button reloads real track and preserves paused synchronization
+PASS Cinema view · F11: SDK physics ray recognizes UI shape
+PASS Cinema view · F11: graphic ray hits panel
+PASS Cinema view · F11: front graphic belongs to requested control
+PASS Cinema view · F11: actual SDK input filter accepts click
+PASS Cinema view button opens fullscreen
+PASS Fullscreen shows real synchronized subtitles
+PASS Cinema view · F11: SDK physics ray recognizes UI shape
+PASS Cinema view · F11: graphic ray hits panel
+PASS Cinema view · F11: front graphic belongs to requested control
+PASS Cinema view · F11: actual SDK input filter accepts click
+PASS Cinema view button closes fullscreen
+PASS CaptionFontVariant: SDK physics ray recognizes UI shape
+PASS CaptionFontVariant: graphic ray hits panel
+PASS CaptionFontVariant: front graphic belongs to requested control
+PASS CaptionFontVariant: actual SDK input filter accepts click
+PASS Regional button updates shared glyph variant 1
+PASS Regional variant 1 selects correct world/fullscreen renderers
+PASS Regional variant 1 activates exactly one caption renderer
+PASS Regional variant 1 preserves synchronized paused caption
+PASS CaptionFontVariant: SDK physics ray recognizes UI shape
+PASS CaptionFontVariant: graphic ray hits panel
+PASS CaptionFontVariant: front graphic belongs to requested control
+PASS CaptionFontVariant: actual SDK input filter accepts click
+PASS Regional button updates shared glyph variant 2
+PASS Regional variant 2 selects correct world/fullscreen renderers
+PASS Regional variant 2 activates exactly one caption renderer
+PASS Regional variant 2 preserves synchronized paused caption
+PASS CaptionFontVariant: SDK physics ray recognizes UI shape
+PASS CaptionFontVariant: graphic ray hits panel
+PASS CaptionFontVariant: front graphic belongs to requested control
+PASS CaptionFontVariant: actual SDK input filter accepts click
+PASS Regional button updates shared glyph variant 3
+PASS Regional variant 3 selects correct world/fullscreen renderers
+PASS Regional variant 3 activates exactly one caption renderer
+PASS Regional variant 3 preserves synchronized paused caption
+PASS CaptionFontVariant: SDK physics ray recognizes UI shape
+PASS CaptionFontVariant: graphic ray hits panel
+PASS CaptionFontVariant: front graphic belongs to requested control
+PASS CaptionFontVariant: actual SDK input filter accepts click
+PASS Regional button updates shared glyph variant 0
+PASS Regional variant 0 selects correct world/fullscreen renderers
+PASS Regional variant 0 activates exactly one caption renderer
+PASS Regional variant 0 preserves synchronized paused caption
+PASS All subtitle buttons including regional font selection tested via physics, graphic raycast, SDK click filter and pointer events
