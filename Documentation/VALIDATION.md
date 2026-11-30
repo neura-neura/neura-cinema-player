@@ -13,6 +13,7 @@ Release1.0.0 uses Unity2022.3.22f1, VRChat Worlds SDK3.10.6 and TextMeshPro3.0.6
 - Verified no published owner's blueprint ID or private subtitle URL remains.
 - Verified the JP/SC/TC font stacks resolve Latin accents, Chinese and Japanese samples.
 - Moved/scaled the root and checked that video and subtitle references remain inside it.
+- Built the integrated world successfully through the VRChat SDK for Windows PC (41,248,228-byte asset bundle).
 - Exported installable .unitypackage artifacts and source project archives; inspected package contents, filenames and checksums.
 - Ran the optional converter on synthetic bilingual subtitle samples.
 - Scanned public source for the original server hostname/IP, media capability URLs, credentials and local paths.

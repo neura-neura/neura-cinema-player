@@ -1,0 +1,2 @@
+PASS VRChat SDK Windows PC validation and asset-bundle build
+Size: 41248228 bytes
