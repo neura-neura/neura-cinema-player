@@ -7,13 +7,13 @@ A portable **VRChat Windows PC video player prefab with synchronized bilingual s
 ## Install in your world
 
 1. Open your VRChat Worlds project (tested with **Unity2022.3.22f1 / Worlds SDK3.10.6**).
-2. Import `NeuraCinemaPlayer-1.0.0.unitypackage` from Releases, keeping its dependencies selected.
+2. Import `NeuraCinemaPlayer-1.0.1.unitypackage` from Releases, keeping its dependencies selected.
 3. Choose **Tools > Neura Cinema > Add Player to Current Scene**. Move the selected root where you want the screen.
 4. Choose **Tools > Neura Cinema > Validate Player Setup**, then build/test with the VRChat SDK.
 
 That is the Unity integration. Your world descriptor, spawn, lighting and upload identity stay in your own scene. The player package does not include the example room. [Full installation notes](Documentation/INSTALL.md) cover EventSystem, existing USharpVideo installs and placement.
 
-For a standalone development project, extract `NeuraCinemaPlayer-1.0.0-project.zip`, restore the pinned SDK dependencies with the official Package Resolver, and open `Assets/NeuraCinema/Demo/PlayerDemo.unity`.
+For a standalone development project, extract `NeuraCinemaPlayer-1.0.1-project.zip`, restore the pinned SDK dependencies with the official Package Resolver, and open `Assets/NeuraCinema/Demo/PlayerDemo.unity`.
 
 ## Included features
 

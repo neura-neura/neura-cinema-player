@@ -1,6 +1,6 @@
 # Validation and known limits
 
-Release1.0.0 uses Unity2022.3.22f1, VRChat Worlds SDK3.10.6 and TextMeshPro3.0.6.
+Release1.0.1 uses Unity2022.3.22f1, VRChat Worlds SDK3.10.6 and TextMeshPro3.0.6.
 
 ## Checks performed for this distribution
 
