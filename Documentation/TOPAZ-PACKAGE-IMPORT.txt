@@ -1,0 +1,4 @@
+PASS actual .unitypackage imported in player project
+PASS installer creates wired player in a clean world scene
+PASS second install does not duplicate player or EventSystem
+PASS references, fonts, UI shape and blueprint checks

@@ -39,8 +39,8 @@ public static class DistributionVerification
         var files=roots.SelectMany(x=>AssetDatabase.IsValidFolder(x)?AssetDatabase.FindAssets("",new[]{x}).Select(AssetDatabase.GUIDToAssetPath):new[]{x});
         var deps=AssetDatabase.GetDependencies(files.ToArray(),true).Where(x=>x.StartsWith("Assets/")).Distinct().ToArray();
         Directory.CreateDirectory("Releases");File.WriteAllLines("Logs/player-assets.txt",deps);
-        AssetDatabase.ExportPackage(deps,"Releases/NeuraCinemaPlayer-1.0.1.unitypackage",ExportPackageOptions.Default);
-        if(File.Exists("Assets/NeuraCinema/NeuraCinemaWorld.unity"))AssetDatabase.ExportPackage(deps.Concat(new[]{"Assets/NeuraCinema/NeuraCinemaWorld.unity"}).ToArray(),"Releases/NeuraCinemaWorld-1.0.1.unitypackage",ExportPackageOptions.IncludeDependencies);
+        AssetDatabase.ExportPackage(deps,"Releases/NeuraCinemaPlayer-1.1.0.unitypackage",ExportPackageOptions.Default);
+        if(File.Exists("Assets/NeuraCinema/NeuraCinemaWorld.unity"))AssetDatabase.ExportPackage(deps.Concat(new[]{"Assets/NeuraCinema/NeuraCinemaWorld.unity"}).ToArray(),"Releases/NeuraCinemaWorld-1.1.0.unitypackage",ExportPackageOptions.IncludeDependencies);
     }
     public static void Validate(){
         Directory.CreateDirectory("Logs");NeuraCinemaInstaller.Validate();

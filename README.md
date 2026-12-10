@@ -7,17 +7,18 @@ A portable **VRChat Windows PC video player prefab with synchronized bilingual s
 ## Install in your world
 
 1. Open your VRChat Worlds project (tested with **Unity2022.3.22f1 / Worlds SDK3.10.6**).
-2. Import `NeuraCinemaPlayer-1.0.1.unitypackage` from Releases, keeping its dependencies selected.
+2. Import `NeuraCinemaPlayer-1.1.0.unitypackage` from Releases, keeping its dependencies selected.
 3. Choose **Tools > Neura Cinema > Add Player to Current Scene**. Move the selected root where you want the screen.
 4. Choose **Tools > Neura Cinema > Validate Player Setup**, then build/test with the VRChat SDK.
 
 That is the Unity integration. Your world descriptor, spawn, lighting and upload identity stay in your own scene. The player package does not include the example room. [Full installation notes](Documentation/INSTALL.md) cover EventSystem, existing USharpVideo installs and placement.
 
-For a standalone development project, extract `NeuraCinemaPlayer-1.0.1-project.zip`, restore the pinned SDK dependencies with the official Package Resolver, and open `Assets/NeuraCinema/Demo/PlayerDemo.unity`.
+For a standalone development project, extract `NeuraCinemaPlayer-1.1.0-project.zip`, restore the pinned SDK dependencies with the official Package Resolver, and open `Assets/NeuraCinema/Demo/PlayerDemo.unity`.
 
 ## Included features
 
 - Shared video URL, play/pause/seek and lock permissions through USharpVideo.
+- Native Topaz Chat RTSPT/RTSP/RTSPU playback routing: paste a viewer URL and AVPro is selected automatically. No extra Topaz Player prefab is required.
 - Text subtitles prepared from SRT, ASS/SSA and VTT; multiline bilingual cues and overlapping dialogue.
 - Shared subtitle URL, visibility, offset and regional glyph selection; local hide option.
 - Embedded **Noto Sans CJK Regular** JP/SC/TC, including Latin accents, with matching caption materials.
@@ -27,6 +28,14 @@ For a standalone development project, extract `NeuraCinemaPlayer-1.0.1-project.z
 - Optional Python subtitle converter and synthetic bilingual examples.
 
 ![Editor preview with Spanish and Chinese test subtitles](Documentation/player-preview.png)
+
+## Topaz Chat live streams
+
+Paste `rtspt://topaz.chat/live/YOUR_PLAYBACK_KEY` into the existing **Video URL** field. Start the broadcast first. The player automatically selects its native AVPro backend; the same room screen, audio controls and F11 desktop view are used. To reconnect, use **Reload** (local reconnect). A later file URL restores the standard Video backend.
+
+Use the playback URL, not the OBS `rtmp://topaz.chat/live` publishing address. Live streams have no DVR pause/seek or guaranteed frame-accurate synchronization between viewers. External timed subtitle files are suspended while live; burn bilingual subtitles into your outgoing OBS video if needed. They become available again when you return to a file.
+
+[Topaz setup and test checklist](Documentation/TOPAZ.md). Windows VRChat playback needs a real-client test; this Mac can verify routing and Udon behavior but cannot decode a live AVPro stream.
 
 ## Media and limits
 

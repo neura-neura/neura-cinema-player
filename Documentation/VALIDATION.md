@@ -25,3 +25,9 @@ The originating world previously passed100 ClientSim assertions with real video 
 This Mac does not run the Windows VRChat client. Test in a private instance with two Windows viewers: load a compatible MP4 and prepared track, pause/resume/seek, change track/offset/glyph variant, toggle permissions, join late, and check local F11/Esc. Do not assume ClientSim reproduces network behavior or every codec/provider. No Quest/mobile claim is made. Camera framing in documentation is an Editor render with synthetic bilingual text, not a screenshot of two live clients.
 
 The public player has no world descriptor or upload identity. Its optional demo scene includes a fresh descriptor; the world project has its own detached descriptor. Video delivery, HTTPS and storage are separate services.
+
+## Native stream update (1.1.0, 2026-12-10)
+
+Native RTSP/RTSPT/RTSPU routing and Topaz host recognition were verified in the Udon VM through the existing URL input. The exact playback URL and transport are preserved. Confirmed live mode before decoder readiness, native AVPro selection, synchronized mode/auto-selection state, rejection of the OBS publishing endpoint, automatic return to file mode, restored caption status and manual AVPro for other sources. The test targets an offline loopback RTSP endpoint and does not claim successful Topaz decoding on macOS. See TOPAZ-TESTS.txt. The owner will test live playback in Windows VRChat. No private Topaz URL is bundled.
+
+The updated integrated world also passed the VRChat SDK Windows PC asset-bundle build (41,251,064 bytes). The1.1.0 player unitypackage was reimported and the clean-scene installer/reference checks passed.

@@ -148,6 +148,9 @@ namespace UdonSharp.Video
         private int _localPlayerMode = PLAYER_MODE_UNITY;
 
         private bool _videoSync = true;
+        // Synced so a new controller can restore Video mode after an auto-routed stream.
+        [UdonSynced] private bool _automaticallySelectedStream;
+
 
         private bool _ranInit;
 
@@ -316,9 +319,29 @@ namespace UdonSharp.Video
         {
             string urlStr = _syncedURL.ToString();
 
-            return IsUsingAVProPlayer() &&
-                   _videoPlayerManager.GetDuration() == 0f && 
-                   IsRTSPURL(urlStr);
+            // Native RTSP is live even when a backend returns a finite placeholder duration.
+            return IsUsingAVProPlayer() && IsNativeStreamURL(urlStr);
+        }
+
+        /// <summary>Native RTSP protocols supported by the existing AVPro backend.</summary>
+        [PublicAPI]
+        public bool IsNativeStreamURL(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return false;
+            return value.StartsWith("rtsp://", System.StringComparison.OrdinalIgnoreCase) ||
+                   value.StartsWith("rtspt://", System.StringComparison.OrdinalIgnoreCase) ||
+                   value.StartsWith("rtspu://", System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>True only for playback URLs on Topaz's actual host.</summary>
+        [PublicAPI]
+        public bool IsTopazPlaybackURL(string value)
+        {
+            if (!IsNativeStreamURL(value)) return false;
+            int separator = value.IndexOf("://", System.StringComparison.Ordinal);
+            string authorityAndPath = value.Substring(separator + 3);
+            return authorityAndPath.StartsWith("topaz.chat/live/", System.StringComparison.OrdinalIgnoreCase) &&
+                   authorityAndPath.Length > "topaz.chat/live/".Length;
         }
 
         private bool IsRTSPURL(string urlStr)
@@ -601,6 +624,21 @@ namespace UdonSharp.Video
 
             TakeOwnership();
 
+            // Route BEFORE LoadURL, for direct input, playlists, and synced playback.
+            // Preserve the exact VRCUrl: RTSPT selects TCP; do not rewrite or resolve stream keys.
+            bool nativeStream = IsNativeStreamURL(urlStr);
+            if (nativeStream) {
+                int nextPlaylist = _nextPlaylistIndex;
+                SetPlayerMode(PLAYER_MODE_AVPRO);
+                _nextPlaylistIndex = nextPlaylist;
+                _automaticallySelectedStream = true;
+            } else if (_automaticallySelectedStream) {
+                int nextPlaylist = _nextPlaylistIndex;
+                SetPlayerMode(PLAYER_MODE_UNITY);
+                _nextPlaylistIndex = nextPlaylist;
+                _automaticallySelectedStream = false;
+            }
+
             if (stopPlaylist)
                 _nextPlaylistIndex = -1;
             
@@ -724,7 +762,9 @@ namespace UdonSharp.Video
             LogMessage($"Started video load for URL: {url}, requested by {Networking.GetOwner(gameObject).displayName}");
 #endif
 
-            SetStatusText("Loading video...");
+            bool nativeStream = IsUsingAVProPlayer() && IsNativeStreamURL(url.Get());
+            _videoSync = !nativeStream;
+            SetStatusText(nativeStream ? (IsTopazPlaybackURL(url.Get()) ? "Connecting to Topaz Chat (live)..." : "Connecting to live stream...") : "Loading video...");
             ResetVideoLoad();
             _loadingVideo = true;
             _videoPlayerManager.LoadURL(url);
@@ -1235,6 +1275,12 @@ namespace UdonSharp.Video
         /// <param name="url"></param>
         private bool ValidateURL(string url)
         {
+            if (!string.IsNullOrEmpty(url) &&
+                (url.StartsWith("rtmp://topaz.chat/", System.StringComparison.OrdinalIgnoreCase) ||
+                 url.StartsWith("rtmps://topaz.chat/", System.StringComparison.OrdinalIgnoreCase))) {
+                SetStatusText("Topaz: paste the viewer URL rtspt://topaz.chat/live/STREAM_KEY, not the OBS publishing URL.");
+                return false;
+            }
             if (url.Contains("youtube.com/watch") ||
                 url.Contains("youtu.be/"))
             {

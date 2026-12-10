@@ -1,0 +1,34 @@
+PASS rtsp routes as native RTSP
+PASS rtsp recognizes Topaz playback host
+PASS rtspt routes as native RTSP
+PASS rtspt recognizes Topaz playback host
+PASS rtspu routes as native RTSP
+PASS rtspu recognizes Topaz playback host
+PASS RTSPT routes as native RTSP
+PASS RTSPT recognizes Topaz playback host
+PASS Non-RTSP URL is not automatically forced to AVPro
+PASS Non-RTSP URL is not automatically forced to AVPro
+PASS Non-RTSP URL is not automatically forced to AVPro
+PASS Non-RTSP URL is not automatically forced to AVPro
+PASS Non-RTSP URL is not automatically forced to AVPro
+PASS Lookalike/empty Topaz URL is not labeled as Topaz
+PASS Lookalike/empty Topaz URL is not labeled as Topaz
+PASS Lookalike/empty Topaz URL is not labeled as Topaz
+PASS Lookalike/empty Topaz URL is not labeled as Topaz
+PASS Playback backend is synchronized
+PASS Automatic stream selection survives controller ownership transfer
+PASS Prefab already contains one native AVPro decoder
+PASS URL input automatically selects AVPro without pressing Stream
+PASS RTSP live mode is set before decoder readiness
+PASS Exact playback URL/protocol preserved
+PASS Automatic backend selection recorded in synced Udon state
+PASS No stale file caption during live stream
+PASS Live subtitle clock limitation visible in panel
+PASS Native AVPro component receives URL
+PASS OBS RTMP endpoint is rejected without replacing current media
+PASS Next file URL returns automatically to Unity Video
+PASS File time synchronization restored
+PASS Automatic stream state cleared after returning to file
+PASS File subtitle status restored
+PASS Explicit manual AVPro choice remains available for non-RTSP sources
+PASS ClientSim validates URL dispatch and Udon state only; live Topaz playback requires Windows VRChat

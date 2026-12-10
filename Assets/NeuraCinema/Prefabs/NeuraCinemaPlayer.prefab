@@ -4040,10 +4040,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Local media: prepare a video and paste its Video URL into the player.
+  m_text: 'Video URL: MP4, HLS or Topaz Chat RTSPT. Streams select AVPro automatically.
 
-    Admin
-    mode: use the player lock (instance master / owner).'
+    Live:
+    Reload reconnects; timed subtitle files need a seekable video.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

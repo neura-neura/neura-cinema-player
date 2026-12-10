@@ -114,7 +114,7 @@ public class CinemaSubtitles : UdonSharpBehaviour
         if (Time.time<nextTick) return; nextTick=Time.time+0.05f;
         if (loadedUrl!=subtitleUrl.Get() && !inFlight && Time.time>=nextDownload) RefreshTrack();
         string line="";
-        if (subtitlesEnabled && !localHidden && cues!=null) {
+        if (!player.IsInStreamMode() && subtitlesEnabled && !localHidden && cues!=null) {
             float t=player.GetVideoManager().GetTime()-offsetSeconds;
             // Upper bound then backwards scan includes overlapping dialogue at the same timestamp.
             int lo=0,hi=cues.Count;
@@ -123,7 +123,7 @@ public class CinemaSubtitles : UdonSharpBehaviour
         }
         UpdateCaptionFont(line);
         if(worldText.text!=line) { worldText.text=line; fullscreenText.text=line;worldBackdrop.SetActive(line!="");fullscreenBackdrop.SetActive(line!=""); }
-        statusText.text=loadStatus+" · offset "+offsetSeconds.ToString("F2")+" s · "+(player.IsLocked()?"Admin only":"Everyone can control");
+        statusText.text=(player.IsInStreamMode() ? "LIVE · timed subtitle files paused; broadcast subtitles in the stream" : loadStatus+" · offset "+offsetSeconds.ToString("F2")+" s")+" · "+(player.IsLocked()?"Admin only":"Everyone can control");
         if(cinema) {
             Texture tex=player.GetVideoManager().GetVideoTexture(); fullscreenVideo.texture=tex;
             if(tex!=null && tex.height>0) aspect.aspectRatio=(float)tex.width/tex.height;
